@@ -4,6 +4,19 @@ Alerts when an expected event never arrives, for example an order paid but not s
 
 **Stack:** Java 17, Spring Boot, Kafka, PostgreSQL, React, Docker
 
+**[Watch the demo] https://youtu.be/J7HdBbf5jTU**
+
+![Dashboard](docs/dashboard.png)
+
+## How it works
+```mermaid
+flowchart LR
+  A[API] --> B[Kafka] --> C[Consumer] --> D[(PostgreSQL)]
+  E[Deadline checker] --> D
+  F[Dashboard] --> A
+  F --> G[Expectations API] --> D
+```
+
 ## Features
 - Configurable rules with deadlines
 - Events keyed by order ID in Kafka
